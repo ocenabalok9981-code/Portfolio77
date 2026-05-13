@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>পার্লামেন্ট বনাম রাজতন্ত্র · দীর্ঘ পার্লামেন্ট, পিটিশন অফ রাইটস ও ডিভাইন রাইট</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&family=Baloo+Da+2:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Serif Bengali', serif;
+      background: #1a1308;
+      color: #f3e5c9;
+      line-height: 1.8;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    /* 4D floating gold dust */
+    #particleCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+    }
+    /* Parchment style navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: rgba(26, 19, 8, 0.9);
+      backdrop-filter: blur(18px);
+      border-bottom: 2px solid #c9a458;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-family: 'Baloo Da 2', cursive;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #e6c87c;
+      text-shadow: 0 0 15px #5a4010;
+      letter-spacing: 1px;
+    }
+    .logo i {
+      margin-right: 0.5rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #d4b068;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: 0.3s;
+      padding-bottom: 5px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover {
+      color: #f5da81;
+      border-bottom-color: #c9a458;
+    }
+    /* Hero with 2D cartoon parliament vs king */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at 20% 40%, #3a2e1b, #1a1308);
+      position: relative;
+      overflow: hidden;
+      padding: 2rem;
+    }
+    .hero svg.parliament-svg {
+      width: 280px;
+      margin-bottom: 2rem;
+      filter: drop-shadow(0 0 30px #c9a458);
+      animation: debate 6s ease-in-out infinite;
+    }
+    @keyframes debate {
+      0% { transform: translateX(0px) rotate(0deg); }
+      25% { transform: translateX(-8px) rotate(-1deg); }
+      75% { transform: translateX(8px) rotate(1deg); }
+      100% { transform: translateX(0px) rotate(0deg); }
+    }
+    .hero h1 {
+      font-size: 4.2rem;
+      color: #f5da81;
+      text-shadow: 4px 4px 0 #2a1a06;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 800px;
+      color: #d4b896;
+    }
+    /* Sections */
+    .section {
+      padding: 5rem 5%;
+      position: relative;
+    }
+    .section-title {
+      font-size: 2.7rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      color: #e6c87c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    .section-title::before,
+    .section-title::after {
+      content: '❦';
+      font-size: 1.5rem;
+      color: #c9a458;
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    /* Parchment card */
+    .parchment-card {
+      background: rgba(40, 30, 15, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 2.2rem;
+      border-radius: 20px;
+      border: 1px solid #c9a458;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.8), inset 0 0 20px rgba(201,164,88,0.15);
+      transition: 0.4s;
+      position: relative;
+    }
+    .parchment-card:hover {
+      transform: translateY(-6px);
+      border-color: #f5da81;
+      box-shadow: 0 25px 45px rgba(201,164,88,0.3);
+    }
+    .parchment-card h3 {
+      color: #f5da81;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    /* 3D Flip */
+    .flip-card {
+      background: transparent;
+      width: 300px;
+      height: 340px;
+      perspective: 1200px;
+      margin: 2rem auto;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: #2e2412;
+      border: 2px solid #c9a458;
+      box-shadow: 0 15px 35px black;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+      background: #3a2e1b;
+      border-color: #e6c87c;
+      text-align: left;
+      overflow-y: auto;
+    }
+    /* Timeline 4D */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .timeline-item {
+      display: flex;
+      width: 80%;
+      margin: 2rem 0;
+      background: rgba(35, 28, 15, 0.9);
+      backdrop-filter: blur(12px);
+      border-radius: 30px;
+      padding: 1.8rem;
+      border-left: 8px solid #c9a458;
+      transition: 0.5s;
+      transform-style: preserve-3d;
+    }
+    .timeline-item:hover {
+      transform: rotateX(2deg) scale(1.02);
+      background: rgba(50, 40, 20, 0.9);
+    }
+    .timeline-year {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #f5da81;
+      margin-right: 2rem;
+      min-width: 110px;
+    }
+    /* Accordion */
+    .accordion-item {
+      background: #2e2412;
+      margin: 1rem 0;
+      border-radius: 15px;
+      border: 1px solid #c9a458;
+      overflow: hidden;
+    }
+    .accordion-header {
+      padding: 1.2rem;
+      font-weight: 700;
+      background: #3a2e1b;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      color: #e6c87c;
+    }
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+      background: #1f180a;
+      padding: 0 1.5rem;
+      color: #e3dcc8;
+    }
+    .accordion-body.open {
+      max-height: 400px;
+      padding: 1.5rem;
+    }
+    blockquote {
+      font-style: italic;
+      border-left: 4px solid #c9a458;
+      padding-left: 1.5rem;
+      margin: 2rem 0;
+      color: #e6c87c;
+      font-size: 1.2rem;
+      background: rgba(201,164,88,0.1);
+      padding: 1rem 2rem;
+      border-radius: 8px;
+    }
+    footer {
+      background: #0d0904;
+      text-align: center;
+      padding: 2rem;
+      border-top: 2px solid #c9a458;
+      color: #baa78b;
+    }
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.8rem; }
+      .timeline-item { flex-direction: column; width: 95%; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particleCanvas"></canvas>
+  <div class="content-wrapper">
+    <!-- Navigation -->
+    <nav>
+      <div class="logo"><i class="fas fa-scroll"></i> পার্চমেন্ট</div>
+      <div class="nav-links">
+        <a href="#petition">📜 পিটিশন অফ রাইটস</a>
+        <a href="#longparliament">🏛️ দীর্ঘ পার্লামেন্ট</a>
+        <a href="#divineright">👑 ডিভাইন রাইট</a>
+        <a href="#legacy">📖 উত্তরাধিকার</a>
+      </div>
+    </nav>
+
+    <!-- Hero with 2D cartoon: King vs Parliament -->
+    <div class="hero">
+      <svg class="parliament-svg" viewBox="0 0 200 140" fill="none">
+        <!-- King -->
+        <circle cx="45" cy="35" r="12" fill="#f1c27d" stroke="#5c3a21" stroke-width="2"/>
+        <rect x="33" y="47" width="24" height="30" fill="#4a2c6e" rx="4" stroke="#c9a458" stroke-width="1.5"/>
+        <path d="M20 77 L45 55 L70 77" fill="#c9a458"/>
+        <text x="36" y="40" font-size="10" fill="black">👑</text>
+        <!-- Parliament -->
+        <circle cx="155" cy="35" r="12" fill="#f1c27d" stroke="#3a4a2a" stroke-width="2"/>
+        <rect x="143" y="47" width="24" height="30" fill="#2a4a3c" rx="4" stroke="#c9a458" stroke-width="1.5"/>
+        <path d="M130 77 L155 55 L180 77" fill="#c9a458"/>
+        <text x="144" y="40" font-size="10" fill="white">🏛️</text>
+        <!-- scroll between them -->
+        <rect x="80" y="50" width="40" height="12" fill="#e6c87c" rx="5" stroke="#8b6a2a" stroke-width="1"/>
+        <line x1="68" y1="42" x2="80" y2="50" stroke="#c9a458" stroke-width="2"/>
+        <line x1="132" y1="42" x2="120" y2="50" stroke="#c9a458" stroke-width="2"/>
+      </svg>
+      <h1 data-aos="zoom-in">ক্ষমতার দ্বন্দ্ব</h1>
+      <p data-aos="fade-up">পিটিশন অফ রাইটস, দীর্ঘ পার্লামেন্ট, এবং রাজার খোদায়ী অধিকার — ইংল্যান্ডের সংসদীয় গণতন্ত্রের ভিত্তিপ্রস্তর</p>
+    </div>
+
+    <!-- ২. পিটিশন অফ রাইটস (প্রথমে দিচ্ছি, কারণ ১৬২৮) -->
+    <div class="section" id="petition">
+      <h2 class="section-title" data-aos="flip-up">📜 পিটিশন অফ রাইটস (১৬২৮)</h2>
+      <div class="grid-2col">
+        <div class="parchment-card"><h3><i class="fas fa-hand-holding-usd"></i> কর ও ঋণ</h3><p>পার্লামেন্টের সম্মতি ছাড়া কোনো প্রকার কর বা ঋণ নেওয়া যাবে না।</p></div>
+        <div class="parchment-card"><h3><i class="fas fa-gavel"></i> বেআইনি কারাবাস</h3><p>আইনি কারণ ও বিচার ছাড়া কাউকে বন্দি করা যাবে না।</p></div>
+        <div class="parchment-card"><h3><i class="fas fa-home"></i> সৈন্যবাস</h3><p>শান্তির সময়ে সাধারণ বাড়িতে জোর করে সৈন্য রাখা যাবে না।</p></div>
+        <div class="parchment-card"><h3><i class="fas fa-balance-scale"></i> সামরিক আইন</h3><p>সাধারণ আইনের বদলে সামরিক আইন জারি করা যাবে না।</p></div>
+      </div>
+      <div class="flip-card" data-aos="flip-right">
+        <div class="flip-card-inner">
+          <div class="flip-card-front"><i class="fas fa-file-signature" style="font-size:4rem; color:#c9a458;"></i><span>রাজার স্বাক্ষর</span></div>
+          <div class="flip-card-back"><p>অর্থের প্রয়োজনে প্রথম চার্লস অনিচ্ছায় এই দলিলে স্বাক্ষর করেন। এটি ম্যাগনাকার্টার মতোই নাগরিক অধিকারের স্তম্ভ।</p></div>
+        </div>
+      </div>
+      <blockquote data-aos="fade-up">"পিটিশন অফ রাইটস ছিল ইংল্যান্ডের সংবিধানিক ইতিহাসে আইনের শাসন প্রতিষ্ঠার দ্বিতীয় বৃহৎ মাইলফলক।"</blockquote>
+    </div>
+
+    <!-- ১. দীর্ঘ পার্লামেন্ট -->
+    <div class="section" id="longparliament" style="background: #1f180a;">
+      <h2 class="section-title" data-aos="flip-down">🏛️ দীর্ঘ পার্লামেন্ট (১৬৪০-১৬৬০)</h2>
+      <div class="grid-2col">
+        <div class="parchment-card"><h3><i class="fas fa-times-circle"></i> স্বৈরাচারী আদালত বাতিল</h3><p>স্টার চেম্বার ও হাই কমিশনের মতো রাজার ব্যক্তিগত আদালত বিলুপ্ত করা হয়।</p></div>
+        <div class="parchment-card"><h3><i class="fas fa-ship"></i> শিপ মানি বাতিল</h3><p>পার্লামেন্টের অনুমতি ছাড়া আরোপিত জাহাজ করকে অবৈধ ঘোষণা করা হয়।</p></div>
+        <div class="parchment-card"><h3><i class="fas fa-calendar-check"></i> ত্রিবার্ষিক আইন</h3><p>রাজা বাধ্য হন প্রতি তিন বছর অন্তর পার্লামেন্ট আহ্বান করতে।</p></div>
+        <div class="parchment-card"><h3><i class="fas fa-skull"></i> মন্ত্রীদের বিচার</h3><p>রাজার দুই প্রধান পরামর্শদাতা স্ট্রাফোর্ড ও লডের মৃত্যুদণ্ড কার্যকর করা হয়।</p></div>
+      </div>
+      <div class="timeline" style="margin-top:3rem;" data-aos="fade-up">
+        <div class="timeline-item"><div class="timeline-year">১৬৪০</div><div><h3>পার্লামেন্ট আহ্বান</h3><p>স্কট যুদ্ধের অর্থ জোগাড়ে রাজা বাধ্য হয়ে পার্লামেন্ট ডাকেন।</p></div></div>
+        <div class="timeline-item"><div class="timeline-year">১৬৪১</div><div><h3>ট্রাইনিয়াল অ্যাক্ট</h3><p>প্রতি তিন বছর অন্তর পার্লামেন্ট ডাকা বাধ্যতামূলক হয়।</p></div></div>
+        <div class="timeline-item"><div class="timeline-year">১৬৪২</div><div><h3>গৃহযুদ্ধের সূচনা</h3><p>রাজা ও পার্লামেন্টের দ্বন্দ্ব সশস্ত্র সংঘাতে রূপ নেয়।</p></div></div>
+        <div class="timeline-item"><div class="timeline-year">১৬৪৯</div><div><h3>রাজার মৃত্যুদণ্ড</h3><p>প্রথম চার্লসের বিচার ও প্রাণদণ্ড; রাজতন্ত্র বিলোপ।</p></div></div>
+      </div>
+    </div>
+
+    <!-- ৩. রাজার খোদায়ী অধিকার -->
+    <div class="section" id="divineright">
+      <h2 class="section-title" data-aos="zoom-out">👑 রাজার খোদায়ী অধিকার (Divine Right of Kings)</h2>
+      <div class="grid-2col">
+        <div class="parchment-card"><h3><i class="fas fa-hand-point-up"></i> ঈশ্বরের প্রতিনিধি</h3><p>রাজা কোনো মানুষের তৈরি শাসক নন, সরাসরি ঈশ্বর কর্তৃক মনোনীত।</p></div>
+        <div class="parchment-card"><h3><i class="fas fa-user-check"></i> জবাবদিহিতা</h3><p>রাজা কেবল ঈশ্বরের কাছেই দায়বদ্ধ — জনগণ, পার্লামেন্ট বা আইনের কাছে নন।</p></div>
+        <div class="parchment-card"><h3><i class="fas fa-exclamation-triangle"></i> বিরোধিতা পাপ</h3><p>রাজার আদেশ অমান্য করা মানে ঈশ্বরের বিধান অমান্য করা।</p></div>
+        <div class="parchment-card"><h3><i class="fas fa-crown"></i> আইনের ঊর্ধ্বে</h3><p>রাজা নিজেই আইনের উৎস, তাই আইন তাঁকে স্পর্শ করতে পারে না।</p></div>
+      </div>
+      <div class="accordion" data-aos="fade-up">
+        <div class="accordion-item"><div class="accordion-header">⚡ স্টুয়ার্ট রাজাদের বিশ্বাস ও ফলাফল <i class="fas fa-chevron-down"></i></div><div class="accordion-body"><p>প্রথম জেমস ও প্রথম চার্লস এই তত্ত্বে অটল ছিলেন। এই জেদের ফলেই পার্লামেন্টের সাথে দ্বন্দ্ব চরমে ওঠে, যা গৃহযুদ্ধ এবং শেষ পর্যন্ত রাজতন্ত্রের সাময়িক পতনের কারণ হয়।</p></div></div>
+      </div>
+    </div>
+
+    <!-- নিজ থেকে যোগ: উত্তরাধিকার ও বিশ্লেষণ -->
+    <div class="section" id="legacy" style="background: #1f180a;">
+      <h2 class="section-title" data-aos="fade-down">📖 উত্তরাধিকার: পার্লামেন্টের জয় ও আইনের শাসন</h2>
+      <div class="grid-2col">
+        <div class="parchment-card"><h3><i class="fas fa-vote-yea"></i> পার্লামেন্টারি প্রাধান্য</h3><p>পিটিশন অফ রাইটস ও দীর্ঘ পার্লামেন্টের সংস্কারগুলি প্রমাণ করে যে, রাজাও আইনের ঊর্ধ্বে নন। পার্লামেন্টই জনগণের প্রতিনিধি।</p></div>
+        <div class="parchment-card"><h3><i class="fas fa-book"></i> সংবিধানিক ভিত্তি</h3><p>এই ঘটনাগুলোই পরবর্তী বিল অফ রাইটস (১৬৮৯) এবং সাংবিধানিক রাজতন্ত্রের পথ তৈরি করে দেয়।</p></div>
+        <div class="parchment-card"><h3><i class="fas fa-globe-europe"></i> আন্তর্জাতিক প্রভাব</h3><p>ইংল্যান্ডের এই সংগ্রাম পরবর্তীকালে ফরাসি বিপ্লব সহ বিশ্বের অন্যান্য গণতন্ত্র আন্দোলনে অনুপ্রেরণা জুগিয়েছে।</p></div>
+        <div class="parchment-card"><h3><i class="fas fa-quote-right"></i> ঐতিহাসিক শিক্ষা</h3><p>"ক্ষমতার ভারসাম্য না থাকলে স্বৈরাচার অনিবার্য। ইংল্যান্ডের ইতিহাস তার জ্বলন্ত প্রমাণ।"</p></div>
+      </div>
+      <blockquote data-aos="fade-up" style="text-align:center;">ডিভাইন রাইটের পতন থেকে দীর্ঘ পার্লামেন্টের সংস্কার — এই যাত্রাই আধুনিক গণতন্ত্রের ভিত রচনা করেছে।</blockquote>
+    </div>
+
+    <footer>
+      <p>📜 পার্চমেন্ট ও প্রতিরোধ · ডিজাইন: 2D কার্টুন, 3D ফ্লিপ, 4D টাইমলাইন</p>
+      <p style="color:#c9a458;">© ২০২৬ ইতিহাসের আলো · শিক্ষামূলক ওয়েবসাইট</p>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: false, mirror: true });
+
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        header.nextElementSibling.classList.toggle('open');
+      });
+    });
+
+    // 4D Gold Dust Particles
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    let particles = [];
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = Math.random() * 0.4 - 0.2;
+        this.speedY = Math.random() * 0.4 - 0.2;
+        this.color = `rgba(230, 200, 120, ${Math.random() * 0.5 + 0.3})`;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+      draw() {
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    for (let i = 0; i < 130; i++) particles.push(new Particle());
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
